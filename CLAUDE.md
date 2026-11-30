@@ -75,3 +75,7 @@ Re-renders automatically when `browser.storage.onChanged` fires.
 ### Selector resilience
 
 `RESTAURANT_NAME_SELECTORS`, `DISH_CONTAINER_SELECTORS`, and `DISH_NAME_SELECTORS` in `src/content/content.js` are ordered lists of CSS selectors tried in sequence. If pyszne.pl changes its DOM structure, **add a new selector at the front** of the relevant array — do not remove existing ones, as they may still match older page variants.
+
+## Changelog requests
+
+When asked for a changelog, output Markdown: a short, simplified, non-technical list of user-visible changes in English, Keep a Changelog style (`# Changelog`, `## [Unreleased]` or `## [x.y.z] - YYYY-MM-DD`, then `### Added` / `### Changed` / `### Fixed` / `### Removed`). One short line per change — no file names, selectors or implementation details. Include only changes since the previous release: the latest `vX.Y.Z` tag (`git describe --tags --abbrev=0`), i.e. `git log <tag>..HEAD` plus uncommitted changes.
