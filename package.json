@@ -5,7 +5,9 @@
   "description": "Web extension for private notes and ratings on pyszne.pl",
   "scripts": {
     "lint:ext": "web-ext lint --source-dir=src",
-    "build:ext": "web-ext build --source-dir=src --overwrite-dest",
+    "build": "npm run build:firefox && npm run build:chrome",
+    "build:firefox": "node scripts/build-firefox.js",
+    "build:chrome": "node scripts/build-chrome.js",
     "run:ext": "web-ext run --source-dir=src",
     "test": "playwright test",
     "test:ui": "playwright test --ui"

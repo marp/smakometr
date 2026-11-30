@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Smakometr dla Pyszne.pl",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Dodawaj prywatne notatki do restauracji i dań na pyszne.pl.",
   "browser_specific_settings": {
     "gecko": {
@@ -13,8 +13,7 @@
     }
   },
   "permissions": [
-    "storage",
-    "activeTab"
+    "storage"
   ],
   "icons": {
     "48": "icons/icon.svg",

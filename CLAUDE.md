@@ -16,7 +16,13 @@ There is no build step. Load the extension directly in Firefox:
 
 After editing any file, click **Reload** on the debugging page for the extension to pick up changes. The content script is re-injected automatically.
 
-There is no linter, test suite, or bundler configured.
+There is no bundler. `npm run lint:ext` runs `web-ext lint`.
+
+### Release builds
+
+`npm run build:firefox` / `npm run build:chrome` (or `npm run build` for both) copy `src/` to `dist/<browser>/`, adjust it and pack `dist/smakometr-<browser>-<version>.zip`. Shared logic is in `scripts/build-utils.js`. `src/` stays the Firefox source of truth; the Chrome build drops `browser_specific_settings` and swaps the SVG icons for `icons/icon-128.png` (Chrome doesn't accept SVG icons).
+
+Publishing a GitHub release tagged `v<manifest version>` runs `.github/workflows/publish-amo.yml` (Firefox Add-ons) and `publish-cws.yml` (Chrome Web Store). Bump `version` in `src/manifest.json` before every release — both stores reject a version number they already have.
 
 ## Architecture
 

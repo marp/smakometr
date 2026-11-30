@@ -39,21 +39,21 @@ jobs:
             exit 1
           fi
 
-      - name: Lint
-        run: npx web-ext lint --source-dir=src
+      - name: Build Firefox package
+        run: npm run build:firefox
 
-      - name: Build
-        run: npx web-ext build --source-dir=src --overwrite-dest
+      - name: Lint
+        run: npx web-ext lint --source-dir=dist/firefox
 
       - name: Submit to addons.mozilla.org
         env:
           WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
           WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         # listed = public AMO listing; don't wait for Mozilla's review to finish
-        run: npx web-ext sign --source-dir=src --channel=listed --approval-timeout=0
+        run: npx web-ext sign --source-dir=dist/firefox --artifacts-dir=dist/signed --channel=listed --approval-timeout=0
 
       - name: Attach package to release
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" web-ext-artifacts/*.zip --clobber
+        run: gh release upload "$GITHUB_REF_NAME" dist/smakometr-firefox-*.zip --clobber
