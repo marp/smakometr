@@ -95,16 +95,6 @@ function findBestRestaurantHeading() {
   return candidates[0] || null;
 }
 
-function findRestaurantHeaderContainer(heading) {
-  if (!heading) return null;
-  return (
-    heading.closest('[data-qa="page-section"] [data-qa="util"]') ||
-    heading.closest('[data-qa="util"]') ||
-    heading.closest('[data-qa="flex"]') ||
-    heading.parentElement
-  );
-}
-
 function findDishNameElement(dishEl) {
   for (const sel of DISH_NAME_SELECTORS) {
     const el = dishEl.querySelector(sel);
@@ -168,7 +158,6 @@ async function attachRestaurantWidget() {
   if (!heading) return;
 
   const anchorEl = heading.closest('[data-qa="flex"]') || heading;
-  const headerContainer = findRestaurantHeaderContainer(heading);
   const adjacent = anchorEl.nextElementSibling;
 
   if (
@@ -198,7 +187,6 @@ async function attachRestaurantWidget() {
     anchorEl.parentElement
       ? anchorEl.parentElement.insertBefore(reusable, anchorEl.nextSibling)
       : anchorEl.after(reusable);
-    setupToolbarStretch(reusable, headerContainer);
     heading.setAttribute(MARKER_ATTR, "1");
     return;
   }
@@ -217,7 +205,6 @@ async function attachRestaurantWidget() {
     ? anchorEl.parentElement.insertBefore(toolbar, anchorEl.nextSibling)
     : anchorEl.after(toolbar);
 
-  setupToolbarStretch(toolbar, headerContainer);
   heading.setAttribute(MARKER_ATTR, "1");
 }
 

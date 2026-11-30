@@ -260,41 +260,6 @@ async function buildToolbar({ restaurantId, restaurantName, url, compact, collap
   return toolbar;
 }
 
-// ---------- toolbar stretch ----------
-
-function stretchToolbarToContainer(toolbar, container) {
-  if (!toolbar || !container) return;
-  const cr = container.getBoundingClientRect();
-  const tr = toolbar.getBoundingClientRect();
-  if (!cr.width || !tr.width) return;
-  toolbar.style.marginLeft = `${cr.left - tr.left}px`;
-  toolbar.style.width = `${cr.width}px`;
-  toolbar.style.maxWidth = `${cr.width}px`;
-}
-
-function setupToolbarStretch(toolbar, container) {
-  if (!toolbar || !container) return;
-  if (toolbar._pyszneplStretchContainer === container) {
-    requestAnimationFrame(() => stretchToolbarToContainer(toolbar, container));
-    return;
-  }
-  toolbar._pyszneplStretchObserver?.disconnect();
-  if (toolbar._pyszneplStretchResizeHandler) {
-    window.removeEventListener("resize", toolbar._pyszneplStretchResizeHandler);
-  }
-  toolbar._pyszneplStretchContainer = container;
-  const apply = () => stretchToolbarToContainer(toolbar, container);
-  requestAnimationFrame(apply);
-  if (typeof ResizeObserver !== "undefined") {
-    const ro = new ResizeObserver(() => requestAnimationFrame(apply));
-    ro.observe(container);
-    toolbar._pyszneplStretchObserver = ro;
-  }
-  const onResize = () => requestAnimationFrame(apply);
-  window.addEventListener("resize", onResize);
-  toolbar._pyszneplStretchResizeHandler = onResize;
-}
-
 // ---------- card tooltip ----------
 
 let TOOLTIP_EL = null;

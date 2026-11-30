@@ -40,7 +40,7 @@ Dish ID = lowercase dish name text (heuristic — no stable public ID exists).
 
 Runs on all `*.pyszne.pl` pages at `document_idle`. Main responsibilities:
 
-- **`attachRestaurantWidget()`** — on `/menu/*` pages, locates the restaurant `<h1>` heading, builds a full toolbar (note + rating), and inserts it below the header flex row. Stretches it to match the container width via `ResizeObserver`.
+- **`attachRestaurantWidget()`** — on `/menu/*` pages, locates the restaurant `<h1>` heading, builds a full toolbar (note + rating), and inserts it below the header flex row. Its width comes purely from CSS (`width:100%` + `contain: inline-size` in `content.css`) — never size it from JS: the header column is a content-sized flex item, so setting the toolbar to the parent's width inside that parent causes an infinite resize loop.
 - **`attachDishWidgets()`** — on `/menu/*` pages, iterates dish containers found via `DISH_CONTAINER_SELECTORS`, injects thumb rating buttons (👍/👎) and a 📝 note button next to each dish name. Clicking the note button opens a native `window.prompt()` dialog.
 - **`attachListingCards()`** — on listing pages, finds restaurant cards via `[data-qa="restaurant-card"]` (with class-based fallback), injects a collapsible toolbar and wires up a hover tooltip showing the existing note.
 - **`refresh()`** — calls all three attach functions plus `syncBodyRating()`. Always runs sequentially via a `refreshChain` promise to prevent duplicate injections from overlapping SPA renders.
@@ -50,6 +50,8 @@ SPA navigation is handled by a `MutationObserver` (debounced via `requestAnimati
 Injected elements are marked with `data-pysznepl-note-attached="1"` to prevent double-attachment. Toolbars also store `data-pysznepl-restaurant-id` for deduplication across re-renders.
 
 Rating CSS classes (`pysznepl-rated--red/orange/green`) are tracked via the `RATING_TARGETS` map (`restaurantId → Set<HTMLElement>`) so all visible instances update immediately when a rating changes.
+
+**Styles** all live in `content/content.css` (injected on every pyszne.pl page). Don't add URL-scoped CSS entries to the manifest: restaurant URLs can be `/menu/<slug>` or `/en/menu/<slug>`, and manifest CSS is not re-injected on SPA navigation.
 
 **HTML templates** (`toolbar-card.html`, `toolbar-restaurant.html`) are loaded once via `browser.runtime.getURL` + `fetch`, cached in module-scope `Map`s, and cloned per toolbar instance. Notes use native `window.prompt()` — there is no note textarea template.
 

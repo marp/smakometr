@@ -1,13 +1,21 @@
 /* ---------- dish rating outline ---------- */
 
-.pysznepl-dish--up {
-  border: 3px solid rgba(46, 204, 113, 0.85);
+/* outline (not border) so the frame is drawn over the element without
+   changing its size; negative offset keeps it inside, so a parent with
+   overflow:hidden can't clip it. */
+.pysznepl-dish--up,
+.pysznepl-dish--down {
+  outline: 3px solid transparent;
+  outline-offset: -3px;
   border-radius: 12px;
 }
 
+.pysznepl-dish--up {
+  outline-color: rgba(46, 204, 113, 0.85);
+}
+
 .pysznepl-dish--down {
-  border: 3px solid rgba(231, 76, 60, 0.85);
-  border-radius: 12px;
+  outline-color: rgba(231, 76, 60, 0.85);
 }
 
 /* ---------- buttons (thumbs + note) ---------- */
@@ -327,4 +335,90 @@
   .pysznepl-rated--green::before {
     background: rgba(46, 204, 113, 0.32);
   }
+}
+
+/* ---------- restaurant page (/menu/*, also /en/menu/*) ---------- */
+
+body.pysznepl-rated--red section[class^='page-style_content'],body.pysznepl-rated--red  div[class^='restaurant-header-style_restaurant-header']:first-child{
+    background-image: linear-gradient(90deg, #e74c3c, #ffffff, #ffffff, #ffffff, #ffffff, #ffffff, #ffffff, #e74c3c);
+}
+
+body.pysznepl-rated--orange section[class^='page-style_content'],body.pysznepl-rated--orange div[class^='restaurant-header-style_restaurant-header']:first-child{
+    background-image: linear-gradient(90deg, #b35900, #ffffff, #ffffff, #ffffff, #ffffff, #ffffff, #ffffff, #b35900);
+}
+
+body.pysznepl-rated--green section[class^='page-style_content'],body.pysznepl-rated--green  div[class^='restaurant-header-style_restaurant-header']:first-child{
+    background-image: linear-gradient(90deg, green, #ffffff, #ffffff, #ffffff, #ffffff, #ffffff, #ffffff, green);
+}
+
+/* The restaurant header has its own opaque background that covers the
+   gradient of the page section behind it — make it transparent so the
+   rating tint starts right under the banner, not below the header. */
+body.pysznepl-rated [data-qa="restaurant-header"] {
+  background-color: transparent;
+}
+
+/* ---------- restaurant page toolbar (below restaurant name) ---------- */
+
+/* Fills the width of the restaurant header column. `contain: inline-size`
+   gives the toolbar zero intrinsic width, so it never widens its parent
+   (the header column is a content-sized flex item) — the width comes only
+   from the column itself. Do NOT size this from JS: setting the toolbar to
+   the parent's width inside that parent creates a resize feedback loop. */
+.pysznepl-toolbar--page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 6px 0;
+  contain: inline-size;
+}
+
+.pysznepl-toolbar--page .pysznepl-toolbar__controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+}
+
+.pysznepl-toolbar--page .pysznepl-toolbar__slot {
+  /* Keep slots from stretching to full width in the controls row. */
+  width: auto;
+}
+
+.pysznepl-toolbar__note-preview {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  color: #b35900;
+  line-height: 1.25;
+  width: 100%;
+  max-width: 100%;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pysznepl-toolbar__note-preview--empty {
+  font-weight: 600;
+  opacity: 0.65;
+}
+
+/* On the restaurant page the rating is applied to <body>, so the overlay
+   has to be fixed and cover the whole viewport. No outline on body — it
+   would just be a thin frame at the very edge of the screen. */
+body.pysznepl-rated {
+  outline: none !important;
+}
+body.pysznepl-rated::before {
+  /* Keep body classes for state, but disable the full-page overlay. */
+  content: none !important;
+  background: transparent !important;
 }

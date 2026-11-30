@@ -73,8 +73,7 @@ src/
     content.js        # wstrzykiwanie widgetów na stronę
     widgets.js        # budowanie buttonów i toolbarów
     storage.js        # zapis/odczyt browser.storage.local
-    content.css
-    restaurant.css
+    content.css       # style (listing + strona restauracji)
     toolbar-card.html
     toolbar-restaurant.html
   popup/

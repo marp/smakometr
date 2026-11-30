@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Smakometr dla Pyszne.pl",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Dodawaj prywatne notatki do restauracji i dań na pyszne.pl.",
   "browser_specific_settings": {
     "gecko": {
@@ -38,24 +38,13 @@
       "js": ["content/storage.js", "content/widgets.js", "content/content.js"],
       "css": ["content/content.css"],
       "run_at": "document_idle"
-    },
-    {
-      "matches": [
-        "*://*.pyszne.pl/menu/*",
-        "*://pyszne.pl/menu/*"
-      ],
-      "css": [
-        "content/restaurant.css"
-      ],
-      "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
     {
       "resources": [
         "content/toolbar-card.html",
-        "content/toolbar-restaurant.html",
-        "content/note-widget.html"
+        "content/toolbar-restaurant.html"
       ],
       "matches": [
         "*://*.pyszne.pl/*",
